@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CampusBite – Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+ 
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <div class="app">
+     
+
+    <aside class="sidebar">
+      <div class="brand">CampusBite</div>
+
+      <nav class="nav">
+        <a href="dashboard.html" class="nav-link active">Dashboard</a>
+        <a href="menu.html" class="nav-link">Menu Catalog</a>
+        <a href="cart.html" class="nav-link">My Cart</a>
+        <a href="orders.html" class="nav-link">My Orders</a>
+        <a href="wallet.html" class="nav-link">Wallet (Mock)</a>
+
+        <div class="nav-section">Support</div>
+        <a href="submit-complaint.html" class="nav-link">Submit Complaint</a>
+        <a href="complaint-tracking.html" class="nav-link">Complaint Tracking</a>
+        <a href="complaint-history.html" class="nav-link">Complaint History</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="login.html" class="nav-link" id="logoutLink">Logout</a>
+      </div>
+    </aside>
+
+    
+    <div class="main">
+      <header class="topbar">
+        <h1>Dashboard</h1>
+        <span class="user" id="userName">xyz (Student)</span>
+      </header>
+
+      <main class="content">
+        
+
+        <section class="stats">
+          <div class="card stat">
+            <div class="stat-label">Wallet balance</div>
+            <div class="stat-value" id="walletBalance">Rs 2,500.00</div>
+            <div class="stat-note">Simulated money</div>
+          </div>
+
+          <div class="card stat">
+            <div class="stat-label">Active order</div>
+            <div class="stat-value" id="activeOrder">#1021 - Preparing</div>
+            <div class="stat-note">Est. <span id="countdown">08:42</span> left (illustrative)</div>
+          </div>
+
+          <div class="card stat">
+            <div class="stat-label">Open complaints</div>
+            <div class="stat-value" id="openComplaints">1</div>
+            <div class="stat-note">In review</div>
+          </div>
+        </section>
+
+        
+
+        <section class="card panel">
+          <h2 class="panel-title">Recent orders</h2>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Order</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="ordersBody"></tbody>
+          </table>
+        </section>
+
+        
+        
+        <section class="card panel complaints">
+          <div class="panel-head">
+            <h2 class="panel-title">My complaints</h2>
+            <button class="btn-primary" id="newComplaintBtn">New complaint</button>
+          </div>
+          <ul class="complaint-list" id="complaintsList"></ul>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
