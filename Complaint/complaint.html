@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CampusBite – Submit Complaint</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="complaint.css" />
+</head>
+<body>
+  <div class="app">
+  
+
+    <aside class="sidebar">
+      <div class="brand">CampusBite</div>
+
+      <nav class="nav">
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="menu.html" class="nav-link">Menu Catalog</a>
+        <a href="cart.html" class="nav-link">My Cart</a>
+        <a href="orders.html" class="nav-link">My Orders</a>
+        <a href="wallet.html" class="nav-link">Wallet (Mock)</a>
+
+        <div class="nav-section">Support</div>
+        <a href="complaint.html" class="nav-link active">Submit Complaint</a>
+        <a href="complaint-tracking.html" class="nav-link">Complaint Tracking</a>
+        <a href="complaint-history.html" class="nav-link">Complaint History</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="login.html" class="nav-link" id="logoutLink">Logout</a>
+      </div>
+    </aside>
+
+   
+    <div class="main">
+      <header class="topbar">
+        <h1>Submit Complaint</h1>
+        <span class="user">xyz (Student)</span>
+      </header>
+
+      <main class="content">
+        <section class="card form-card">
+          <h2 class="form-title">New complaint</h2>
+
+          <form id="complaintForm" novalidate>
+            <div class="field">
+              <label for="order">Order</label>
+              <div class="select-wrap">
+                <select id="order" name="order" required></select>
+              </div>
+              <p class="error" id="orderError"></p>
+            </div>
+
+            <div class="field">
+              <label for="category">Category</label>
+              <div class="select-wrap">
+                <select id="category" name="category" required></select>
+              </div>
+              <p class="error" id="categoryError"></p>
+            </div>
+
+            <div class="field">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" name="subject" maxlength="80" placeholder="e.g. Samosas were cold" required />
+              <p class="error" id="subjectError"></p>
+            </div>
+
+            <div class="field">
+              <label for="description">Description</label>
+              <textarea id="description" name="description" rows="4" placeholder="Tell us what went wrong" required></textarea>
+              <p class="error" id="descriptionError"></p>
+            </div>
+
+            <div class="field">
+              <label for="photo">Photo (optional)</label>
+              <div class="upload" id="uploadBox" tabindex="0" role="button" aria-label="Upload an image">
+                <span id="uploadText">Click to upload an image</span>
+                <img id="preview" alt="Selected photo preview" hidden />
+              </div>
+              <input type="file" id="photo" name="photo" accept="image/*" hidden />
+              <p class="error" id="photoError"></p>
+            </div>
+
+            <div class="actions">
+              <button type="submit" class="btn btn-primary">Submit</button>
+              <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="complaint.js"></script>
+</body>
+</html>
