@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f8f8">
+    <meta name="description" content="CampusBite system administration dashboard.">
+    <title>System Admin Dashboard | CampusBite</title>
+    <link rel="stylesheet" href="admin.css">
+    <script src="admin.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="Admin navigation">
+        <a class="brand" href="Admin.html" aria-label="CampusBite admin home">CampusBite</a>
+        <nav class="nav-links">
+          <a class="nav-link active" href="Admin.html" aria-current="page">Dashboard</a>
+          <a class="nav-link" href="#menu-items">Menu Items</a>
+          <a class="nav-link" href="#orders">Orders</a>
+          <a class="nav-link" href="#users">Users &amp; Owners</a>
+          <a class="nav-link" href="#wallet">Wallet (Mock)</a>
+          <a class="nav-link" href="#reports">Reports</a>
+        </nav>
+        <a class="logout" href="#logout" id="logoutLink">Logout</a>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <button
+            class="menu-toggle"
+            id="menuToggle"
+            type="button"
+            aria-label="Toggle navigation"
+            aria-expanded="false"
+            aria-controls="sidebar"
+          >&#9776;</button>
+          <h1>System Admin Dashboard</h1>
+          <span class="profile">Admin</span>
+        </header>
+
+        <div class="content">
+          <section class="summary-grid" aria-label="System overview">
+            <article class="summary-card">
+              <p class="eyebrow">Total users</p>
+              <p class="summary-value">1,240</p>
+            </article>
+            <article class="summary-card">
+              <p class="eyebrow">Canteen owners</p>
+              <p class="summary-value">8</p>
+            </article>
+            <article class="summary-card">
+              <p class="eyebrow">Orders today</p>
+              <p class="summary-value">356</p>
+            </article>
+            <article class="summary-card">
+              <p class="eyebrow">Revenue today</p>
+              <p class="summary-value">Rs 48,500</p>
+            </article>
+          </section>
+
+          <div class="dashboard-grid">
+            <section class="panel orders-panel" id="orders" aria-labelledby="orders-title">
+              <h2 id="orders-title">Orders this week</h2>
+              <div class="chart" role="img" aria-label="Orders this week: Day 1, 260; Day 2, 310; Day 3, 318; Day 4, 210; Day 5, 290; Day 6, 200; Day 7, 305.">
+                <div class="chart-plot" aria-hidden="true">
+                  <div class="bar-column" style="--bar-height: 67%;">
+                    <span class="bar-value">260</span><span class="bar-fill"></span><span class="bar-day">Day 1</span>
+                  </div>
+                  <div class="bar-column" style="--bar-height: 80%;">
+                    <span class="bar-value">310</span><span class="bar-fill"></span><span class="bar-day">Day 2</span>
+                  </div>
+                  <div class="bar-column" style="--bar-height: 82%;">
+                    <span class="bar-value">318</span><span class="bar-fill"></span><span class="bar-day">Day 3</span>
+                  </div>
+                  <div class="bar-column" style="--bar-height: 54%;">
+                    <span class="bar-value">210</span><span class="bar-fill"></span><span class="bar-day">Day 4</span>
+                  </div>
+                  <div class="bar-column" style="--bar-height: 75%;">
+                    <span class="bar-value">290</span><span class="bar-fill"></span><span class="bar-day">Day 5</span>
+                  </div>
+                  <div class="bar-column" style="--bar-height: 52%;">
+                    <span class="bar-value">200</span><span class="bar-fill"></span><span class="bar-day">Day 6</span>
+                  </div>
+                  <div class="bar-column" style="--bar-height: 79%;">
+                    <span class="bar-value">305</span><span class="bar-fill"></span><span class="bar-day">Day 7</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel activity-panel" aria-labelledby="activity-title">
+              <h2 id="activity-title">Recent activity</h2>
+              <ul class="activity-list">
+                <li><span class="activity-marker" aria-hidden="true"></span><div><p>Student A placed order #1021</p><time>5 min ago</time></div></li>
+                <li><span class="activity-marker" aria-hidden="true"></span><div><p>Owner - Main updated order #1020</p><time>12 min ago</time></div></li>
+                <li><span class="activity-marker" aria-hidden="true"></span><div><p>Student B topped up wallet (mock)</p><time>20 min ago</time></div></li>
+                <li><span class="activity-marker" aria-hidden="true"></span><div><p>Admin blocked Owner - Cafe</p><time>1 hr ago</time></div></li>
+                <li><span class="activity-marker" aria-hidden="true"></span><div><p>Owner - Main hid item Iced Tea</p><time>2 hr ago</time></div></li>
+                <li><span class="activity-marker" aria-hidden="true"></span><div><p>Student C registered</p><time>3 hr ago</time></div></li>
+              </ul>
+            </section>
+          </div>
+
+          <section class="panel quick-actions" aria-labelledby="quick-actions-title">
+            <h2 id="quick-actions-title">Quick actions</h2>
+            <div class="action-list">
+              <button class="action-button primary-button" id="addOwnerButton" type="button">+ Add canteen owner</button>
+              <button class="action-button" id="manageUsersButton" type="button">Manage users</button>
+              <button class="action-button" id="viewReportsButton" type="button">View reports</button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <dialog class="owner-dialog" id="ownerDialog" aria-labelledby="owner-dialog-title">
+      <form id="ownerForm">
+        <h2 id="owner-dialog-title">Add canteen owner</h2>
+        <label for="ownerName">Full name</label>
+        <input id="ownerName" name="ownerName" type="text" autocomplete="name" required>
+        <label for="ownerEmail">Email address</label>
+        <input id="ownerEmail" name="ownerEmail" type="email" autocomplete="email" required>
+        <div class="dialog-actions">
+          <button class="action-button" id="cancelOwnerButton" type="button">Cancel</button>
+          <button class="action-button primary-button" type="submit">Add owner</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
