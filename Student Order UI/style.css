@@ -104,6 +104,11 @@ a {
   font-size: 13px;
   font-weight: 500;
   letter-spacing: 0;
+  transition: color 140ms ease;
+}
+
+.nav-caption:hover {
+  color: var(--orange-dark);
 }
 
 .support-nav a {
