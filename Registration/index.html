@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusBite – Create account</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="food-bg" id="foodBg" aria-hidden="true"></div>
+
+  <div class="brand">CampusBite</div>
+
+  <main class="card">
+    <h1>Create account</h1>
+
+    <form id="registerForm" novalidate>
+      <div class="field">
+        <label for="name">Full name</label>
+        <input id="name" name="name" type="text" autocomplete="name">
+        <span class="error" data-for="name"></span>
+      </div>
+
+      <div class="field" id="studentIdField">
+        <label for="studentId">Student ID</label>
+        <input id="studentId" name="studentId" type="text">
+        <span class="error" data-for="studentId"></span>
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email">
+        <span class="error" data-for="email"></span>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="new-password">
+        <span class="error" data-for="password"></span>
+      </div>
+
+      <div class="field">
+        <label for="confirm">Confirm password</label>
+        <input id="confirm" name="confirm" type="password" autocomplete="new-password">
+        <span class="error" data-for="confirm"></span>
+      </div>
+
+      <button class="register" type="submit">Register</button>
+
+      <p class="as">as</p>
+      <div class="roles" role="group" aria-label="Account type">
+        <button class="role" type="button" data-role="owner" aria-pressed="false">Owner</button>
+        <button class="role" type="button" data-role="student" aria-pressed="true">Student</button>
+      </div>
+    </form>
+
+    <p class="status" id="status" role="status"></p>
+    <p class="login">Have an account? <a href="#">Log in</a></p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
