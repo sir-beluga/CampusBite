@@ -99,12 +99,11 @@ a {
 }
 
 .nav-caption {
-  margin: 2px 11px 5px;
-  color: #89837d;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  margin: 2px 13px 5px;
+  color: #69645f;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
 }
 
 .support-nav a {
