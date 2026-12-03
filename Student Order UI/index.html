@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f8f7">
+  <title>My Orders | CampusBite</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#orders" aria-label="CampusBite home">CampusBite</a>
+
+      <nav class="primary-nav" aria-label="Student menu">
+        <a href="#dashboard">Dashboard</a>
+        <a href="#menu">Menu Catalog</a>
+        <a href="#cart">My Cart</a>
+        <a class="nav-link is-current" href="#orders" aria-current="page">My Orders</a>
+        <a href="#wallet">Wallet (Mock)</a>
+      </nav>
+
+      <div class="support-nav">
+        <p class="nav-caption">Support</p>
+        <a href="#complaint">Submit Complaint</a>
+        <a href="#tracking">Complaint Tracking</a>
+        <a href="#history">Complaint History</a>
+      </div>
+
+      <a class="logout-link" href="#logout">Logout</a>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <h1>My Orders</h1>
+        <button class="profile-button" type="button" aria-label="Signed in as XYZ, Student">
+          XYZ <span>(Student)</span>
+        </button>
+      </header>
+
+      <section class="orders-page" aria-labelledby="orders-heading">
+        <h2 class="visually-hidden" id="orders-heading">Your orders</h2>
+
+        <div class="toolbar">
+          <div class="filter-tabs" role="group" aria-label="Filter orders">
+            <button class="filter-tab is-selected" type="button" data-filter="all" aria-pressed="true">All <span data-count="all">6</span></button>
+            <button class="filter-tab" type="button" data-filter="active" aria-pressed="false">Active <span data-count="active">1</span></button>
+            <button class="filter-tab" type="button" data-filter="completed" aria-pressed="false">Completed <span data-count="completed">4</span></button>
+            <button class="filter-tab" type="button" data-filter="canceled" aria-pressed="false">Canceled <span data-count="canceled">1</span></button>
+          </div>
+
+          <label class="search-box">
+            <span class="visually-hidden">Search by order number</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.6"></circle><path d="m13 13 4 4"></path></svg>
+            <input id="order-search" type="search" placeholder="Search order #" autocomplete="off">
+          </label>
+        </div>
+
+        <div class="orders-panel">
+          <div class="table-scroll">
+            <table class="orders-table">
+              <thead>
+                <tr>
+                  <th scope="col">Order #</th>
+                  <th scope="col">Items</th>
+                  <th scope="col">Total</th>
+                  <th scope="col">Pickup</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Date</th>
+                  <th scope="col"><span class="visually-hidden">Order actions</span></th>
+                </tr>
+              </thead>
+              <tbody id="orders-list">
+                <tr data-order="1021" data-status="active" data-items="2x Chicken Burger, 1x Iced Tea" data-total="Rs 850" data-pickup="12:30 PM" data-date="Today">
+                  <td data-label="Order #"><span class="order-number">#1021</span></td>
+                  <td data-label="Items">2x Chicken Burger, 1x Iced Tea</td>
+                  <td data-label="Total" class="total-cell">Rs 850</td>
+                  <td data-label="Pickup">12:30 PM</td>
+                  <td data-label="Status"><span class="status status-active"><span class="status-dot"></span>Preparing</span></td>
+                  <td data-label="Date" class="date-cell">Today</td>
+                  <td data-label="Action" class="action-cell"><button class="row-action button-primary" type="button" data-action="track">Track</button></td>
+                </tr>
+                <tr data-order="1012" data-status="completed" data-items="3x Samosa, 1x Iced Tea" data-total="Rs 390" data-pickup="12:30 PM" data-date="Oct 29">
+                  <td data-label="Order #"><span class="order-number">#1012</span></td>
+                  <td data-label="Items">3x Samosa, 1x Iced Tea</td>
+                  <td data-label="Total" class="total-cell">Rs 390</td>
+                  <td data-label="Pickup">12:30 PM</td>
+                  <td data-label="Status"><span class="status status-completed"><span class="status-dot"></span>Completed</span></td>
+                  <td data-label="Date" class="date-cell">Oct 29</td>
+                  <td data-label="Action" class="action-cell"><button class="row-action button-secondary" type="button" data-action="view">View</button></td>
+                </tr>
+                <tr data-order="1010" data-status="completed" data-items="1x Chicken Burger" data-total="Rs 350" data-pickup="12:30 PM" data-date="Oct 27">
+                  <td data-label="Order #"><span class="order-number">#1010</span></td>
+                  <td data-label="Items">1x Chicken Burger</td>
+                  <td data-label="Total" class="total-cell">Rs 350</td>
+                  <td data-label="Pickup">12:30 PM</td>
+                  <td data-label="Status"><span class="status status-completed"><span class="status-dot"></span>Completed</span></td>
+                  <td data-label="Date" class="date-cell">Oct 27</td>
+                  <td data-label="Action" class="action-cell"><button class="row-action button-secondary" type="button" data-action="view">View</button></td>
+                </tr>
+                <tr data-order="1007" data-status="canceled" data-items="2x Veg Fried Rice" data-total="Rs 800" data-pickup="01:00 PM" data-date="Oct 25">
+                  <td data-label="Order #"><span class="order-number">#1007</span></td>
+                  <td data-label="Items">2x Veg Fried Rice</td>
+                  <td data-label="Total" class="total-cell">Rs 800</td>
+                  <td data-label="Pickup">01:00 PM</td>
+                  <td data-label="Status"><span class="status status-canceled"><span class="status-dot"></span>Canceled</span></td>
+                  <td data-label="Date" class="date-cell">Oct 25</td>
+                  <td data-label="Action" class="action-cell"><button class="row-action button-secondary" type="button" data-action="view">View</button></td>
+                </tr>
+                <tr data-order="1004" data-status="completed" data-items="1x Veg Fried Rice" data-total="Rs 400" data-pickup="12:15 PM" data-date="Oct 24">
+                  <td data-label="Order #"><span class="order-number">#1004</span></td>
+                  <td data-label="Items">1x Veg Fried Rice</td>
+                  <td data-label="Total" class="total-cell">Rs 400</td>
+                  <td data-label="Pickup">12:15 PM</td>
+                  <td data-label="Status"><span class="status status-completed"><span class="status-dot"></span>Completed</span></td>
+                  <td data-label="Date" class="date-cell">Oct 24</td>
+                  <td data-label="Action" class="action-cell"><button class="row-action button-secondary" type="button" data-action="view">View</button></td>
+                </tr>
+                <tr data-order="1001" data-status="completed" data-items="2x Samosa" data-total="Rs 160" data-pickup="11:45 AM" data-date="Oct 22">
+                  <td data-label="Order #"><span class="order-number">#1001</span></td>
+                  <td data-label="Items">2x Samosa</td>
+                  <td data-label="Total" class="total-cell">Rs 160</td>
+                  <td data-label="Pickup">11:45 AM</td>
+                  <td data-label="Status"><span class="status status-completed"><span class="status-dot"></span>Completed</span></td>
+                  <td data-label="Date" class="date-cell">Oct 22</td>
+                  <td data-label="Action" class="action-cell"><button class="row-action button-secondary" type="button" data-action="view">View</button></td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="empty-state" id="empty-state" hidden>No orders match your search.</p>
+          </div>
+          <p class="result-count" id="result-count" aria-live="polite"></p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="order-dialog" id="order-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-header">
+      <div>
+        <p class="dialog-eyebrow" id="dialog-eyebrow">Order details</p>
+        <h2 id="dialog-title">Order #1021</h2>
+      </div>
+      <button class="dialog-close" type="button" aria-label="Close dialog">&times;</button>
+    </div>
+    <div id="dialog-content"></div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
