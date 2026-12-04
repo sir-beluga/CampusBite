@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f8f7">
+  <title>Menu Items | CampusBite Admin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Admin navigation">
+      <a class="brand" href="#dashboard">CampusBite</a>
+      <nav class="primary-nav" aria-label="Admin menu">
+        <a href="#dashboard">Dashboard</a>
+        <a class="is-current" href="#menu-items" aria-current="page">Menu Items</a>
+        <a href="#orders">Orders</a>
+        <a href="#users">Users &amp; Owners</a>
+        <a href="#wallet">Wallet (Mock)</a>
+        <a href="#reports">Reports</a>
+      </nav>
+      <a class="logout-link" href="#logout">Logout</a>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <h1>Menu Items</h1>
+        <span class="profile-label">Admin</span>
+      </header>
+
+      <section class="catalog-page" aria-label="Menu item catalog">
+        <div class="toolbar">
+          <div class="filters">
+            <label class="select-wrap">
+              <span class="visually-hidden">Filter by canteen</span>
+              <select id="canteen-filter">
+                <option value="all">All canteens</option>
+                <option value="Main Canteen">Main Canteen</option>
+                <option value="Cafe Corner">Cafe Corner</option>
+                <option value="Green Garden">Green Garden</option>
+              </select>
+            </label>
+            <label class="select-wrap">
+              <span class="visually-hidden">Filter by category</span>
+              <select id="category-filter">
+                <option value="all">All categories</option>
+                <option value="Snacks">Snacks</option>
+                <option value="Meals">Meals</option>
+                <option value="Drinks">Drinks</option>
+                <option value="Desserts">Desserts</option>
+              </select>
+            </label>
+          </div>
+          <label class="search-box">
+            <span class="visually-hidden">Search menu items</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.6"></circle><path d="m13 13 4 4"></path></svg>
+            <input id="item-search" type="search" placeholder="Search items..." autocomplete="off">
+          </label>
+        </div>
+
+        <section class="table-panel" aria-label="Menu items">
+          <div class="table-scroll">
+            <table class="items-table">
+              <thead>
+                <tr>
+                  <th scope="col" class="image-column">Image</th>
+                  <th scope="col">Item</th>
+                  <th scope="col">Canteen</th>
+                  <th scope="col">Category</th>
+                  <th scope="col">Price</th>
+                  <th scope="col">Status</th>
+                  <th scope="col" class="actions-heading">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="items-list"></tbody>
+            </table>
+            <p class="empty-state" id="empty-state" hidden>No menu items match these filters.</p>
+          </div>
+        </section>
+
+        <footer class="table-footer">
+          <p class="result-count" id="result-count" aria-live="polite"></p>
+          <nav class="pagination" aria-label="Menu item pages">
+            <button class="page-button" id="previous-page" type="button" aria-label="Previous page" disabled>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 4-6 6 6 6"></path></svg>
+            </button>
+            <span class="page-indicator" id="page-indicator" aria-current="page">1</span>
+            <button class="page-button" id="next-page" type="button" aria-label="Next page">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 4 6 6-6 6"></path></svg>
+            </button>
+          </nav>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="item-dialog" id="item-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-header">
+      <div>
+        <p class="dialog-eyebrow">Menu item</p>
+        <h2 id="dialog-title"></h2>
+      </div>
+      <button class="dialog-close" type="button" aria-label="Close details">&times;</button>
+    </div>
+    <dl class="detail-list" id="dialog-details"></dl>
+  </dialog>
+
+  <dialog class="confirm-dialog" id="remove-dialog" aria-labelledby="remove-title" aria-describedby="remove-description">
+    <form method="dialog" class="confirm-content">
+      <h2 id="remove-title">Remove menu item?</h2>
+      <p id="remove-description">This item will be removed from the menu catalog.</p>
+      <div class="dialog-actions">
+        <button class="cancel-button" value="cancel">Cancel</button>
+        <button class="confirm-button" id="confirm-remove" value="remove">Remove item</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
