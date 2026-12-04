@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f8f7">
+  <title>Complaint Tracking | CampusBite</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#dashboard" aria-label="CampusBite home">CampusBite</a>
+
+      <nav class="primary-nav" aria-label="Student menu">
+        <a href="#dashboard">Dashboard</a>
+        <a href="#menu">Menu Catalog</a>
+        <a href="#cart">My Cart</a>
+        <a href="#orders">My Orders</a>
+        <a href="#wallet">Wallet (Mock)</a>
+      </nav>
+
+      <div class="support-nav">
+        <p class="nav-caption">Support</p>
+        <a href="#submit-complaint">Submit Complaint</a>
+        <a class="is-current" href="#tracking" aria-current="page">Complaint Tracking</a>
+        <a href="#history">Complaint History</a>
+      </div>
+
+      <a class="logout-link" href="#logout">Logout</a>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <h1>Complaint Tracking</h1>
+        <button class="profile-button" type="button" aria-label="Signed in as XYZ, Student">XYZ <span>(Student)</span></button>
+      </header>
+
+      <section class="tracking-layout" aria-label="Complaint details and conversation">
+        <article class="complaint-panel" aria-labelledby="complaint-title">
+          <div class="complaint-heading">
+            <div>
+              <p class="complaint-id">C-0042</p>
+              <h2 id="complaint-title">Order delayed by 20 minutes</h2>
+            </div>
+            <span class="status-pill"><span class="status-dot"></span>In Review</span>
+          </div>
+
+          <ol class="timeline" aria-label="Complaint progress">
+            <li class="timeline-step is-complete">
+              <span class="timeline-marker" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m4 8 2.5 2.5L12 5"></path></svg></span>
+              <span class="step-name">Submitted</span>
+              <span class="step-date">Oct 28</span>
+            </li>
+            <li class="timeline-step is-current" aria-current="step">
+              <span class="timeline-marker" aria-hidden="true"></span>
+              <span class="step-name">In Review</span>
+              <span class="step-date">Oct 28</span>
+            </li>
+            <li class="timeline-step">
+              <span class="timeline-marker" aria-hidden="true"></span>
+              <span class="step-name">Response</span>
+              <span class="step-date">Pending</span>
+            </li>
+            <li class="timeline-step">
+              <span class="timeline-marker" aria-hidden="true"></span>
+              <span class="step-name">Resolved</span>
+              <span class="step-date">Pending</span>
+            </li>
+          </ol>
+
+          <section class="messages" aria-labelledby="messages-title">
+            <h3 id="messages-title">Messages</h3>
+            <ol class="message-list" id="message-list" aria-live="polite">
+              <li class="message message-student">
+                <div class="message-meta"><strong>You</strong><time datetime="2026-10-28T12:40">Oct 28, 12:40 PM</time></div>
+                <p class="message-bubble">Please check what happened.</p>
+              </li>
+              <li class="message message-admin">
+                <div class="message-meta"><strong>System Admin</strong><time datetime="2026-10-28T13:15">Oct 28, 01:15 PM</time></div>
+                <p class="message-bubble">Thanks, we have shared this with the canteen owner.<br>We will update you soon.</p>
+              </li>
+              <li class="message message-student">
+                <p class="message-followup">My order was ready 20 minutes late.</p>
+              </li>
+            </ol>
+
+            <form class="reply-form" id="reply-form">
+              <label class="visually-hidden" for="reply-input">Write a reply</label>
+              <input id="reply-input" name="reply" type="text" placeholder="Write a reply..." maxlength="500" autocomplete="off" required>
+              <button class="send-button" type="submit">Send</button>
+            </form>
+            <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+          </section>
+        </article>
+
+        <aside class="details-column" aria-label="Complaint actions and details">
+          <section class="details-panel" aria-labelledby="details-title">
+            <h2 id="details-title">Details</h2>
+            <dl class="detail-list">
+              <div class="detail-row"><dt>Complaint ID</dt><dd>C-0042</dd></div>
+              <div class="detail-row"><dt>Order</dt><dd>#1010</dd></div>
+              <div class="detail-row"><dt>Category</dt><dd>Delay</dd></div>
+              <div class="detail-row"><dt>Filed</dt><dd>Oct 28, 2026</dd></div>
+              <div class="detail-row"><dt>Updated</dt><dd>Oct 28, 01:15 PM</dd></div>
+            </dl>
+          </section>
+          <button class="withdraw-button" id="withdraw-button" type="button">Withdraw complaint</button>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="confirm-dialog" id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-description">
+    <form method="dialog" class="confirm-content">
+      <h2 id="confirm-title">Withdraw this complaint?</h2>
+      <p id="confirm-description">The complaint will be closed and the canteen team will no longer respond to it.</p>
+      <div class="dialog-actions">
+        <button class="cancel-button" value="cancel">Keep complaint</button>
+        <button class="confirm-button" id="confirm-withdraw" value="withdraw">Withdraw</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
