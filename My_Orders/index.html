@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Orders · CampusBite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">CampusBite</div>
+    <nav aria-label="Main">
+      <a href="#dashboard">Dashboard</a>
+      <a href="#menu">Menu Catalog</a>
+      <a href="#cart">My Cart</a>
+      <a href="#orders" aria-current="page">My Orders</a>
+      <a href="#wallet">Wallet (Mock)</a>
+      <div class="group">SUPPORT</div>
+      <a href="#complaint">Submit Complaint</a>
+      <a href="#tracking">Complaint Tracking</a>
+      <a href="#history">Complaint History</a>
+    </nav>
+    <div class="foot"><a href="#logout">Logout</a></div>
+  </aside>
+
+  <div class="main">
+    <header class="top">
+      <h1>My Orders</h1>
+      <span class="who">XYZ (Student)</span>
+    </header>
+
+    <main class="content">
+      <div class="bar">
+        <div class="tabs" role="tablist" aria-label="Filter orders" id="tabs"></div>
+        <input class="search" id="search" type="search" placeholder="Search order #" aria-label="Search by order number" inputmode="numeric" autocomplete="off">
+      </div>
+      <div class="card">
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr><th>Order #</th><th>Items</th><th>Total</th><th>Pickup</th><th>Status</th><th>Date</th><th></th></tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <div class="empty" id="empty" hidden><strong>No orders found</strong>Try a different order number or filter.</div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <div class="dlg-h"><h2 id="dlg-title"></h2><button class="x" id="close" aria-label="Close">×</button></div>
+  <div class="dlg-b" id="dlg-body"></div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
