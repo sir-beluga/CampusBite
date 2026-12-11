@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Order Summary &amp; Basic Reports · CampusBite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">CampusBite</div>
+    <nav aria-label="Main">
+      <a href="#dashboard">Dashboard</a>
+      <a href="#menu">Menu Management</a>
+      <a href="#orders">Order Management</a>
+      <a href="#wallet">Wallet (Mock)</a>
+      <a href="#reports" aria-current="page">Reports</a>
+    </nav>
+    <div class="foot"><a href="#logout">Logout</a></div>
+  </aside>
+
+  <div class="main">
+    <header class="top">
+      <h1>Order Summary &amp; Basic Reports</h1>
+      <span class="who">Owner</span>
+    </header>
+
+    <main class="content">
+      <form class="filters" id="filters" novalidate>
+        <div class="field"><label for="from">From</label><input id="from" type="date" value="2026-11-01" required></div>
+        <div class="field"><label for="to">To</label><input id="to" type="date" value="2026-11-07" required></div>
+        <button type="submit" class="btn primary">Apply</button>
+
+        <div class="export">
+          <button type="button" class="btn" id="export-btn" aria-haspopup="true" aria-expanded="false" aria-controls="export-menu">Export CSV / PDF</button>
+          <div class="menu" id="export-menu" hidden>
+            <button type="button" id="dl-csv">Download CSV</button>
+            <button type="button" id="dl-pdf">Print / Save as PDF</button>
+          </div>
+        </div>
+        <p class="err" id="range-err" role="alert"></p>
+      </form>
+
+      <section class="stats" id="stats" aria-label="Summary"></section>
+
+      <div class="two">
+        <section class="card pad" aria-labelledby="sales-title">
+          <h2 id="sales-title">Sales per day (Rs thousand)</h2>
+          <div class="chart" id="chart" role="img" aria-label="Bar chart of sales per day"></div>
+          <div class="xl" id="xl"></div>
+        </section>
+        <section class="card pad" aria-labelledby="status-title">
+          <h2 id="status-title">Orders by status</h2>
+          <ul class="status" id="status"></ul>
+        </section>
+      </div>
+
+      <section class="card pad" aria-labelledby="top-title">
+        <h2 id="top-title">Top-selling items</h2>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>#</th><th>Item</th><th>Qty sold</th><th>Sales</th><th>Share</th></tr></thead>
+            <tbody id="items"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
