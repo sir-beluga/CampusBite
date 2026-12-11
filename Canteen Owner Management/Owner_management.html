@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order Management | CampusBite</title>
+  <link rel="stylesheet" href="Owner_management.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Owner navigation">
+      <a class="brand" href="#dashboard">CampusBite</a>
+      <nav>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#menu">Menu Management</a>
+        <a class="active" href="#orders" aria-current="page">Order Management</a>
+        <a href="#wallet">Wallet (Mock)</a>
+        <a href="#reports">Reports</a>
+      </nav>
+      <a class="logout" href="#logout">Logout</a>
+    </aside>
+
+    <main class="main-area" id="orders">
+      <header class="topbar"><h1>Order Management</h1><span>Owner</span></header>
+      <div class="content">
+        <section class="toolbar" aria-label="Order filters">
+          <div class="filters" role="group" aria-label="Filter by status" id="filters"></div>
+          <label class="search-box"><span class="sr-only">Search orders</span><input id="search" type="search" placeholder="Search order #" autocomplete="off"></label>
+        </section>
+
+        <section class="table-card" aria-label="Orders">
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Order #</th><th>Customer</th><th>Items</th><th>Total</th><th>Pickup</th><th>Status</th><th>Update status</th></tr></thead>
+              <tbody id="orders-body"></tbody>
+            </table>
+            <p class="empty-state" id="empty-state" hidden>No orders match your search.</p>
+          </div>
+        </section>
+
+        <section class="details-card" aria-label="Selected order details">
+          <div class="order-details">
+            <h2 id="details-title">Order #1021 details</h2>
+            <p class="order-meta" id="order-meta"></p>
+            <div class="line-items" id="line-items"></div>
+            <div class="order-total"><strong>Total</strong><strong id="details-total"></strong></div>
+            <div class="detail-actions">
+              <button class="button button-primary" type="button" data-set-status="Preparing">Accept order</button>
+              <button class="button" type="button" data-set-status="Ready for Pickup">Mark as ready</button>
+              <button class="button" type="button" data-set-status="Completed">Mark completed</button>
+            </div>
+          </div>
+          <div class="status-details">
+            <h3>Status</h3>
+            <ol class="progress" id="progress"></ol>
+            <div class="status-foot">
+              <p>Estimated prep time: 10 min (illustrative)</p>
+              <button class="button button-cancel" id="cancel-order" type="button">Cancel order</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="Owner_management.js"></script>
+</body>
+</html>
