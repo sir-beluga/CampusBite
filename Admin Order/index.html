@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orders | CampusBite Admin</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="admin-shell">
+    <aside class="sidebar" aria-label="Admin navigation">
+      <a class="brand" href="#home">CampusBite</a>
+      <nav>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#menu">Menu Items</a>
+        <a class="active" href="#orders" aria-current="page">Orders</a>
+        <a href="#users">Users &amp; Owners</a>
+        <a href="#wallet">Wallet (Mock)</a>
+        <a href="#reports">Reports</a>
+      </nav>
+      <a class="logout" href="#logout">Logout</a>
+    </aside>
+
+    <main class="main-area" id="orders">
+      <header class="topbar">
+        <h1>Orders</h1>
+        <span>Admin</span>
+      </header>
+      <section class="content" aria-label="Order management">
+        <div class="toolbar">
+          <div class="filters" role="group" aria-label="Filter orders by status">
+            <button class="filter active" type="button" data-status="All" aria-pressed="true">All</button>
+            <button class="filter" type="button" data-status="Pending" aria-pressed="false">Pending</button>
+            <button class="filter" type="button" data-status="Preparing" aria-pressed="false">Preparing</button>
+            <button class="filter" type="button" data-status="Ready for Pickup" aria-pressed="false">Ready</button>
+            <button class="filter" type="button" data-status="Completed" aria-pressed="false">Completed</button>
+            <button class="filter" type="button" data-status="Canceled" aria-pressed="false">Canceled</button>
+          </div>
+          <label class="search-wrap"><span class="sr-only">Search order number</span><input id="search" type="search" placeholder="Search order #" autocomplete="off"></label>
+        </div>
+
+        <div class="orders-card">
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Order #</th><th>Student</th><th>Canteen</th><th>Items</th><th>Total</th><th>Status</th><th>Pickup</th><th>Actions</th></tr></thead>
+              <tbody id="orders-body"></tbody>
+            </table>
+            <p class="empty-state" id="empty-state" hidden>No orders match your search.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="order-dialog" class="order-dialog">
+    <form method="dialog"><button class="dialog-close" aria-label="Close">×</button></form>
+    <p class="dialog-eyebrow">Order details</p>
+    <h2 id="dialog-title">Order #1021</h2>
+    <div id="dialog-content"></div>
+    <button class="dialog-done" type="button" id="dialog-done">Done</button>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
