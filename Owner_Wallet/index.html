@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f8f7">
+  <title>Wallet | CampusBite Owner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Owner navigation">
+      <a class="brand" href="#dashboard">CampusBite</a>
+      <nav class="primary-nav" aria-label="Owner menu">
+        <a href="#dashboard">Dashboard</a>
+        <a href="#menu-management">Menu Management</a>
+        <a href="#order-management">Order Management</a>
+        <a class="is-current" href="#wallet" aria-current="page">Wallet (Mock)</a>
+        <a href="#reports">Reports</a>
+      </nav>
+      <a class="logout-link" href="#logout">Logout</a>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <h1>Wallet (Mock)</h1>
+        <span class="profile-label">Owner</span>
+      </header>
+
+      <section class="wallet-page" aria-label="Owner wallet">
+        <div class="overview-grid">
+          <section class="balance-card" aria-labelledby="balance-heading">
+            <p id="balance-heading" class="eyebrow">Wallet balance (earnings)</p>
+            <p class="balance-amount" id="wallet-balance" aria-live="polite">Rs 42,650.00</p>
+            <p class="helper-note">Simulated money - not real</p>
+          </section>
+
+          <section class="payout-card" aria-labelledby="payout-heading">
+            <h2 id="payout-heading">Request payout (simulation)</h2>
+            <form id="payout-form" novalidate>
+              <label for="payout-amount">Amount (Rs)</label>
+              <div class="payout-controls">
+                <input id="payout-amount" name="amount" type="number" min="1" step="1" placeholder="10000" inputmode="numeric" required>
+                <button type="submit">Request payout</button>
+              </div>
+              <p class="helper-note">Demo only - no real bank transfer happens.</p>
+              <p class="form-message" id="form-message" role="alert" hidden></p>
+            </form>
+          </section>
+        </div>
+
+        <aside class="payment-notice" id="payment-notice" aria-label="Latest wallet activity">
+          <span class="check-icon" aria-hidden="true">✓</span>
+          <p>Payment received - Order #1021 - Rs 850 credited to your mock wallet</p>
+          <time datetime="2026-11-01T12:05">Just now</time>
+        </aside>
+
+        <section class="payments-card" aria-labelledby="payments-heading">
+          <h2 id="payments-heading">Payments received</h2>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Time</th>
+                  <th scope="col">Order #</th>
+                  <th scope="col">Student</th>
+                  <th scope="col">Description</th>
+                  <th scope="col">Amount</th>
+                  <th scope="col">Balance</th>
+                </tr>
+              </thead>
+              <tbody id="transactions"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

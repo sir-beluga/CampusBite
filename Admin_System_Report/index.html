@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f8f7">
+  <title>System Reports | CampusBite Admin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Admin navigation">
+      <a class="brand" href="#dashboard">CampusBite</a>
+      <nav class="primary-nav" aria-label="Admin menu">
+        <a href="#dashboard">Dashboard</a><a href="#menu-items">Menu Items</a>
+        <a href="#orders">Orders</a><a href="#users">Users &amp; Owners</a>
+        <a href="#wallet">Wallet (Mock)</a><a class="is-current" href="#reports" aria-current="page">Reports</a>
+      </nav>
+      <a class="logout-link" href="#logout">Logout</a>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><h1>System Reports</h1><span class="profile-label">Admin</span></header>
+      <section class="report-page" aria-label="System reports">
+        <form class="toolbar" id="date-filter">
+          <div class="date-fields">
+            <label>From<input id="from-date" type="date" value="2026-11-01"></label>
+            <label>To<input id="to-date" type="date" value="2026-11-07"></label>
+            <button class="apply-button" type="submit">Apply</button>
+          </div>
+          <button class="export-button" id="export-button" type="button">Export CSV / PDF</button>
+        </form>
+        <section class="summary-grid" aria-label="Summary metrics">
+          <article class="metric-card"><p>Total orders</p><strong id="total-orders">4,620</strong></article>
+          <article class="metric-card"><p>Total sales</p><strong id="total-sales">Rs 1,128,300</strong></article>
+          <article class="metric-card"><p>Avg. order value</p><strong id="average-order">Rs 244</strong></article>
+          <article class="metric-card"><p>Cancelled</p><strong id="cancelled-orders">61</strong></article>
+        </section>
+        <section class="chart-grid" aria-label="Order and sales charts">
+          <article class="panel sales-panel">
+            <h2>Sales per day (Rs thousand)</h2>
+            <div class="sales-chart" id="sales-chart" role="img" aria-label="Daily sales bar chart"></div>
+          </article>
+          <article class="panel status-panel">
+            <h2>Orders by status</h2>
+            <div class="status-list" id="status-list"></div>
+          </article>
+        </section>
+        <section class="panel canteen-panel" aria-labelledby="canteen-heading">
+          <h2 id="canteen-heading">Top canteens</h2>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th scope="col">#</th><th scope="col">Canteen</th><th scope="col">Orders</th><th scope="col">Sales</th><th scope="col">Share</th></tr></thead>
+              <tbody id="canteen-rows"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
