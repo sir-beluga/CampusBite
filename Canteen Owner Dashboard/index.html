@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Canteen Owner Dashboard | CampusBite</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="dashboard-shell">
+    <aside class="sidebar" aria-label="Owner navigation">
+      <a class="brand" href="#dashboard">CampusBite</a>
+      <nav>
+        <a class="active" href="#dashboard" aria-current="page">Dashboard</a>
+        <a href="#menu">Menu Management</a>
+        <a href="#orders">Order Management</a>
+        <a href="#wallet">Wallet (Mock)</a>
+        <a href="#reports">Reports</a>
+      </nav>
+      <a class="logout" href="#logout">Logout</a>
+    </aside>
+
+    <main class="main-area" id="dashboard">
+      <header class="topbar"><h1>Canteen Owner Dashboard</h1><span>Owner</span></header>
+      <div class="content">
+        <section class="metrics" aria-label="Today's order summary">
+          <article class="metric-card"><span>New orders</span><strong>12</strong></article>
+          <article class="metric-card"><span>Preparing</span><strong>7</strong></article>
+          <article class="metric-card"><span>Ready for pickup</span><strong>4</strong></article>
+          <article class="metric-card"><span>Today's sales</span><strong>Rs 18,200</strong></article>
+        </section>
+
+        <h2 class="section-heading">Incoming orders</h2>
+        <section class="dashboard-panels" id="orders" aria-label="Incoming orders and popular items">
+          <article class="panel orders-panel">
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Order #</th><th>Items</th><th>Pickup</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody id="orders-body"></tbody>
+              </table>
+            </div>
+          </article>
+          <article class="panel popular-panel">
+            <h2>Popular items</h2>
+            <ol>
+              <li><strong>Chicken Burger</strong><span>120 sold</span></li>
+              <li><strong>Veg Fried Rice</strong><span>96 sold</span></li>
+              <li><strong>Samosa</strong><span>84 sold</span></li>
+              <li><strong>Iced Tea</strong><span>61 sold</span></li>
+            </ol>
+          </article>
+        </section>
+
+        <section class="panel availability-panel" id="menu" aria-labelledby="availability-heading">
+          <h2 id="availability-heading">Menu availability (quick toggle)</h2>
+          <div class="availability-list" id="availability-list"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>

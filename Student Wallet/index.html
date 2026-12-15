@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Wallet | CampusBite</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Student navigation">
+      <a class="brand" href="#home"><span>CampusBite</span><small>STUDENT</small></a>
+      <nav>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#menu">Menu Catalog</a>
+        <a href="#cart">My Cart</a>
+        <a href="#orders">My Orders</a>
+        <a class="active" href="#wallet" aria-current="page">Wallet (Mock)</a>
+        <a href="#support">Support</a>
+        <a href="#complaint">Submit Complaint</a>
+        <a href="#tracking">Complaint Tracking</a>
+        <a href="#history">Complaint History</a>
+      </nav>
+      <a class="logout" href="#logout">Logout</a>
+    </aside>
+
+    <main class="main-area" id="home">
+      <header class="topbar">
+        <h1>Mock Wallet / Payment Simulation</h1>
+        <span class="student-name">xyz (Student)</span>
+      </header>
+
+      <div class="content">
+        <section class="top-grid" aria-label="Wallet overview and top up">
+          <article class="card balance-card">
+            <p class="eyebrow">Wallet balance</p>
+            <p class="balance" id="wallet-balance" aria-live="polite">Rs 2,500.00</p>
+            <p class="muted">Simulated money - not real</p>
+          </article>
+
+          <article class="card topup-card">
+            <h2>Top up wallet (simulation)</h2>
+            <form id="topup-form">
+              <label for="amount">Amount (Rs)</label>
+              <div class="topup-row">
+                <input id="amount" name="amount" type="number" min="1" step="1" value="500" required>
+                <button class="button button-primary" type="submit">Add funds</button>
+              </div>
+              <div class="quick-amounts" aria-label="Quick amounts">
+                <button type="button" data-amount="100">+100</button>
+                <button type="button" data-amount="500">+500</button>
+                <button type="button" data-amount="1000">+1000</button>
+              </div>
+            </form>
+          </article>
+        </section>
+
+        <section class="middle-grid" aria-label="Order payment">
+          <article class="card pay-card">
+            <h2>Pay for order (simulation)</h2>
+            <div class="amount-line"><span>Order #1021</span><strong id="order-amount-label">Rs 850</strong></div>
+            <div class="amount-line"><span>Wallet balance</span><strong id="payment-balance">Rs 2,500</strong></div>
+            <div class="amount-line after-line"><strong>Balance after</strong><strong id="balance-after">Rs 1,650</strong></div>
+            <div class="payment-actions">
+              <button class="button button-primary" id="pay-button" type="button">Pay with wallet</button>
+              <button class="button button-secondary" id="cancel-button" type="button">Cancel</button>
+            </div>
+            <p class="inline-message" id="payment-message" role="status"></p>
+          </article>
+
+          <article class="success-card" id="payment-result" aria-live="polite">
+            <div class="checkmark" aria-hidden="true">✓</div>
+            <h2>Payment successful</h2>
+            <p>Order #1021 confirmed - Rs 850 paid</p>
+            <small>Simulated payment - no real money used.</small>
+            <button class="button button-secondary track-button" id="track-button" type="button">Track order</button>
+          </article>
+        </section>
+
+        <section class="card history-card" aria-labelledby="history-title">
+          <h2 id="history-title">Transaction history</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Date</th><th>Description</th><th>Type</th><th>Amount</th><th>Balance</th></tr></thead>
+              <tbody id="transactions">
+                <tr><td>Oct 28</td><td>Wallet top-up</td><td>Credit</td><td class="credit">+ Rs 1,000</td><td><strong>Rs 2,500</strong></td></tr>
+                <tr><td>Oct 27</td><td>Order #1010</td><td>Debit</td><td class="debit">- Rs 350</td><td><strong>Rs 1,500</strong></td></tr>
+                <tr><td>Oct 24</td><td>Order #1004</td><td>Debit</td><td class="debit">- Rs 400</td><td><strong>Rs 1,850</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f8">
+  <meta name="description" content="Manage menu items for your CampusBite canteen.">
+  <title>Menu Management | CampusBite</title>
+  <link rel="stylesheet" href="ownermenu.css">
+  <script src="owner.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Owner navigation">
+      <a class="brand" href="#dashboard">CampusBite</a>
+      <nav class="nav-links">
+        <a class="nav-link" href="#dashboard">Dashboard</a>
+        <a class="nav-link active" href="ownermenu.html" aria-current="page">Menu Management</a>
+        <a class="nav-link" href="#orders">Order Management</a>
+        <a class="nav-link" href="#wallet">Wallet (Mock)</a>
+        <a class="nav-link" href="#reports">Reports</a>
+      </nav>
+      <a class="logout" href="#logout" id="logoutLink">Logout</a>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="sidebar">☰</button>
+        <h1>Menu Management</h1>
+        <span class="profile">Owner</span>
+      </header>
+
+      <div class="content">
+        <div class="toolbar">
+          <button class="button primary add-button" id="addItemButton" type="button">+ Add item</button>
+          <label class="search-box"><span class="visually-hidden">Search menu items</span><input id="searchInput" type="search" placeholder="Search items..." autocomplete="off"></label>
+        </div>
+
+        <section class="table-card" aria-label="Menu items">
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th scope="col">Image</th><th scope="col">Item name</th><th scope="col">Category</th><th scope="col">Price</th><th scope="col">Available</th><th scope="col">Actions</th></tr></thead>
+              <tbody id="itemsBody"></tbody>
+            </table>
+            <p class="empty-state" id="emptyState" hidden>No menu items match your search.</p>
+          </div>
+        </section>
+
+        <section class="editor-card" id="editorCard" aria-labelledby="editorTitle">
+          <h2 id="editorTitle">Add / Edit item</h2>
+          <form id="itemForm">
+            <input type="hidden" id="itemId" name="itemId">
+            <div class="fields">
+              <div class="form-field"><label for="itemName">Item name</label><input id="itemName" name="itemName" type="text" required maxlength="80"></div>
+              <div class="form-field"><label for="itemCategory">Category</label><input id="itemCategory" name="category" type="text" required maxlength="50"></div>
+              <div class="form-field"><label for="itemPrice">Price (Rs)</label><input id="itemPrice" name="price" type="number" min="0.01" step="0.01" required></div>
+              <div class="availability-field"><label for="itemAvailable">Available</label><label class="switch"><input id="itemAvailable" name="available" type="checkbox" checked><span class="switch-track" aria-hidden="true"></span><span class="visually-hidden">Available</span></label></div>
+            </div>
+            <label class="image-upload" for="itemImage">
+              <img id="imagePreview" alt="">
+              <span class="image-placeholder" id="imagePlaceholder" aria-hidden="true"><span class="placeholder-icon"></span>Upload image</span>
+              <input id="itemImage" name="image" type="file" accept="image/*">
+            </label>
+            <div class="form-actions"><button class="button primary save-button" type="submit">Save</button><button class="button cancel-button" id="cancelButton" type="button">Cancel</button></div>
+          </form>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

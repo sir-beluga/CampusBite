@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>User & Canteen-Owner Management | CampusBite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="usercanteen.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">CampusBite</div>
+      <nav class="nav">
+        <a href="#">Dashboard</a>
+        <a href="#">Menu Items</a>
+        <a href="#">Orders</a>
+        <a href="#" class="active">Users & Owners</a>
+        <a href="#">Wallet (Mock)</a>
+        <a href="#">Reports</a>
+      </nav>
+      <div class="sidebar-footer"><a href="#">Logout</a></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <h1>User & Canteen-Owner Management</h1>
+        <span class="admin">Admin</span>
+      </header>
+
+      <div class="content">
+        <div class="toolbar">
+          <div class="filters">
+            <button class="pill active" data-filter="all">All users</button>
+            <button class="pill" data-filter="Student">Students</button>
+            <button class="pill" data-filter="Owner">Canteen owners</button>
+          </div>
+          <button class="btn btn-primary" id="addOwnerBtn">+ Add canteen owner</button>
+        </div>
+
+        <section class="card table-card">
+          <table class="users-table">
+            <thead>
+              <tr>
+                <th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="userTableBody"></tbody>
+          </table>
+        </section>
+
+        <section class="card form-card" id="ownerForm">
+          <h2>Add canteen owner</h2>
+          <form id="addOwnerForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="ownerName">Owner name</label>
+                <input type="text" id="ownerName" required>
+              </div>
+              <div class="field">
+                <label for="ownerEmail">Email</label>
+                <input type="email" id="ownerEmail" required>
+              </div>
+              <div class="field">
+                <label for="canteenName">Canteen name</label>
+                <input type="text" id="canteenName" required>
+              </div>
+              <div class="field">
+                <label for="tempPassword">Temporary password</label>
+                <input type="password" id="tempPassword" required>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Create</button>
+                <button type="button" class="btn btn-outline" id="cancelBtn">Cancel</button>
+              </div>
+            </div>
+            <p class="form-error" id="formError" role="alert"></p>
+          </form>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="usercanteen.js"></script>
+</body>
+</html>
