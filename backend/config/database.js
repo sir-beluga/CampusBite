@@ -48,6 +48,23 @@ function initDatabase(dbPath = process.env.DB_PATH || DEFAULT_DB_PATH) {
         ON DELETE RESTRICT
         ON UPDATE CASCADE
     );
+
+    CREATE TABLE IF NOT EXISTS orders (
+      order_id INTEGER PRIMARY KEY AUTOINCREMENT,
+      student_id TEXT NOT NULL,
+      total REAL NOT NULL,
+      pickup_time TEXT NOT NULL,
+      note TEXT NOT NULL DEFAULT '',
+      status TEXT NOT NULL DEFAULT 'Pending',
+      created_at TEXT NOT NULL
+    );
+    CREATE TABLE IF NOT EXISTS order_items (
+      order_id INTEGER NOT NULL REFERENCES orders(order_id) ON DELETE CASCADE,
+      food_id INTEGER NOT NULL,
+      food_name TEXT NOT NULL,
+      price REAL NOT NULL,
+      quantity INTEGER NOT NULL CHECK (quantity > 0)
+    );
   `);
 
   return dbInstance;
