@@ -11,7 +11,7 @@ export default function Dashboard() {
   const { user, isOwner, isAdmin } = useAuth();
   const { wallet, orders, cartCount } = useCart();
 
-  const activeOrder = orders.find((o) => o.status !== "Completed");
+  const activeOrder = orders.find((o) => !["Completed", "Cancelled"].includes(o.status));
 
   return (
     <Container className="py-8 sm:py-10">

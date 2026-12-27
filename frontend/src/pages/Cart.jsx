@@ -18,7 +18,7 @@ export default function Cart() {
   const [note, setNote] = useState("");
   const [error, setError] = useState("");
 
-  function handleCheckout(e) {
+  async function handleCheckout(e) {
     e.preventDefault();
     setError("");
     if (!user) {
@@ -26,7 +26,7 @@ export default function Cart() {
       return;
     }
     try {
-      const order = placeOrder({ pickupTime, note });
+      const order = await placeOrder({ pickupTime, note });
       navigate("/orders", { state: { placedOrderId: order.id } });
     } catch (err) {
       setError(err.message);

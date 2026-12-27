@@ -1,9 +1,10 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CartContext } from "./CartContext";
+import { api } from "../api/client";
+import { useAuth } from "../hooks/useAuth";
 
 const CART_KEY = "campusbite_cart";
 const WALLET_KEY = "campusbite_wallet";
-const ORDERS_KEY = "campusbite_orders";
 
 const DEFAULT_WALLET = {
   balance: 2500,
@@ -27,32 +28,6 @@ const DEFAULT_WALLET = {
   ],
 };
 
-const DEFAULT_ORDERS = [
-  {
-    id: 1021,
-    items: [
-      { food_id: 1, food_name: "Chicken Burger", price: 350, quantity: 2 },
-      { food_id: 3, food_name: "Iced Tea", price: 150, quantity: 1 },
-    ],
-    total: 850,
-    pickupTime: "12:30 PM",
-    note: "Less spicy, please",
-    status: "Preparing",
-    createdAt: "2026-12-23T06:15:00.000Z",
-    etaMinutes: 9,
-  },
-  {
-    id: 1012,
-    items: [{ food_id: 4, food_name: "Samosa", price: 80, quantity: 3 }],
-    total: 240,
-    pickupTime: "12:30 PM",
-    note: "",
-    status: "Completed",
-    createdAt: "2026-12-21T06:30:00.000Z",
-    etaMinutes: 0,
-  },
-];
-
 function loadJson(key, fallback) {
   try {
     const raw = localStorage.getItem(key);
@@ -65,7 +40,9 @@ function loadJson(key, fallback) {
 export default function CartProvider({ children }) {
   const [cart, setCart] = useState(() => loadJson(CART_KEY, []));
   const [wallet, setWallet] = useState(() => loadJson(WALLET_KEY, DEFAULT_WALLET));
-  const [orders, setOrders] = useState(() => loadJson(ORDERS_KEY, DEFAULT_ORDERS));
+  const [orders, setOrders] = useState([]);
+  const { user } = useAuth();
+  const busy = useRef(false);
 
   useEffect(() => {
     localStorage.setItem(CART_KEY, JSON.stringify(cart));
@@ -74,10 +51,6 @@ export default function CartProvider({ children }) {
   useEffect(() => {
     localStorage.setItem(WALLET_KEY, JSON.stringify(wallet));
   }, [wallet]);
-
-  useEffect(() => {
-    localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
-  }, [orders]);
 
   function addItem(food) {
     setCart((prev) => {
@@ -134,57 +107,53 @@ export default function CartProvider({ children }) {
     return true;
   }
 
-  function placeOrder({ pickupTime, note }) {
-    const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
-    if (cart.length === 0) {
-      throw new Error("Your cart is empty.");
-    }
-    if (wallet.balance < total) {
-      throw new Error("Insufficient mock wallet balance. Please top up first.");
-    }
-
-    const orderId = Math.max(1022, ...orders.map((o) => o.id + 1));
-    const newOrder = {
-      id: orderId,
-      items: cart.map(({ food_id, food_name, price, quantity }) => ({
-        food_id,
-        food_name,
-        price,
-        quantity,
-      })),
-      total,
-      pickupTime,
-      note: note?.trim() || "",
-      status: "Pending",
-      createdAt: new Date().toISOString(),
-      etaMinutes: 10,
-    };
-
-    setWallet((prev) => {
-      const nextBalance = prev.balance - total;
-      const entry = {
-        id: `TX-${Date.now().toString().slice(-4)}`,
-        date: new Date().toISOString().slice(0, 10),
-        description: `Order #${orderId}`,
-        type: "Debit",
-        amount: total,
-        balance: nextBalance,
-      };
-      return {
-        balance: nextBalance,
-        transactions: [entry, ...prev.transactions],
-      };
-    });
-
-    setOrders((prev) => [newOrder, ...prev]);
-    setCart([]);
-    return newOrder;
+  async function loadOrders() {
+    if (!user) return setOrders([]);
+    const query = user.role === "student" ? `?student_id=${user.id}` : "";
+    const { data } = await api(`/orders${query}`);
+    setOrders(data);
   }
 
-  function updateOrderStatus(orderId, status) {
-    setOrders((prev) =>
-      prev.map((order) => (order.id === orderId ? { ...order, status } : order))
-    );
+  useEffect(() => {
+    setOrders([]);
+    loadOrders().catch(() => {});
+  }, [user?.id, user?.role]);
+
+  function moveMoney(amount, type, description) {
+    setWallet((prev) => {
+      const balance = prev.balance + (type === "Credit" ? amount : -amount);
+      const entry = { id: `TX-${Date.now()}`, date: new Date().toISOString().slice(0, 10), description, type, amount, balance };
+      return { balance, transactions: [entry, ...prev.transactions] };
+    });
+  }
+
+  async function placeOrder({ pickupTime, note }) {
+    if (cart.length === 0) throw new Error("Your cart is empty.");
+    const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    if (wallet.balance < total) throw new Error("Insufficient mock wallet balance. Please top up first.");
+    if (busy.current) throw new Error("Your order is already being placed.");
+    busy.current = true;
+    try {
+      const items = cart.map(({ food_id, quantity }) => ({ food_id, quantity }));
+      const { data } = await api("/orders", { method: "POST", body: { studentId: user.id, pickupTime, note, items } });
+      moveMoney(data.total, "Debit", `Order #${data.id}`);
+      setOrders((prev) => [data, ...prev]);
+      setCart([]);
+      return data;
+    } finally {
+      busy.current = false;
+    }
+  }
+
+  async function updateOrderStatus(id, status) {
+    await api(`/orders/${id}/status`, { method: "PATCH", body: { status } });
+    await loadOrders();
+  }
+
+  async function cancelOrder(id) {
+    const { data } = await api(`/orders/${id}/cancel`, { method: "POST" });
+    moveMoney(data.total, "Credit", `Refund for order #${id}`);
+    await loadOrders();
   }
 
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
@@ -205,6 +174,8 @@ export default function CartProvider({ children }) {
         topUpWallet,
         placeOrder,
         updateOrderStatus,
+        cancelOrder,
+        loadOrders,
       }}
     >
       {children}
