@@ -20,6 +20,8 @@ app.get('/api/health', (req, res) => {
 app.use('/api/categories', categoryRoutes);
 app.use('/api/foods', foodRoutes);
 
+app.use('/api/orders', require('./routes/orderRoutes'));
+
 app.use(notFoundHandler);
 app.use(errorHandler);
 
