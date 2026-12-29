@@ -14,8 +14,11 @@ import RoleRoute from "./routes/RoleRoute";
 const Dashboard = lazy(() => import("./pages/Dashboard"));
 const Orders = lazy(() => import("./pages/Orders"));
 const Wallet = lazy(() => import("./pages/Wallet"));
+const Support = lazy(() => import("./pages/Support"));
+const OwnerDashboard = lazy(() => import("./pages/OwnerDashboard"));
 const OwnerMenu = lazy(() => import("./pages/OwnerMenu"));
 const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
+const ForgotPassword = lazy(() => import("./pages/ForgotPassword"));
 
 export default function App() {
   return (
@@ -29,14 +32,17 @@ export default function App() {
           <Route element={<GuestRoute />}>
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
+            <Route path="/forgot-password" element={<ForgotPassword />} />
           </Route>
 
           <Route element={<ProtectedRoute />}>
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/orders" element={<Orders />} />
             <Route path="/wallet" element={<Wallet />} />
+            <Route path="/support" element={<Support />} />
 
             <Route element={<RoleRoute roles={["owner", "admin"]} />}>
+              <Route path="/owner" element={<OwnerDashboard />} />
               <Route path="/owner/menu" element={<OwnerMenu />} />
             </Route>
 

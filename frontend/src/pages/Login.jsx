@@ -86,6 +86,11 @@ export default function Login() {
           onChange={handleChange}
           error={errors.password}
         />
+        <div className="text-right">
+          <Link to="/forgot-password" className="text-xs font-semibold text-brand-700 hover:underline">
+            Forgot password?
+          </Link>
+        </div>
         <div className="flex flex-col gap-1.5">
           <label htmlFor="role" className="text-sm font-medium text-slate-700">
             Select role

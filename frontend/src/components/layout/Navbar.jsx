@@ -70,10 +70,18 @@ export default function Navbar() {
               <Link to="/wallet" className="text-sm font-medium text-slate-600 hover:text-brand-600">
                 Wallet
               </Link>
+              <Link to="/support" className="text-sm font-medium text-slate-600 hover:text-brand-600">
+                Support
+              </Link>
               {(isOwner || isAdmin) && (
-                <Link to="/owner/menu" className="text-sm font-medium text-slate-600 hover:text-brand-600">
-                  Manage Menu
-                </Link>
+                <>
+                  <Link to="/owner" className="text-sm font-medium text-slate-600 hover:text-brand-600">
+                    Owner Portal
+                  </Link>
+                  <Link to="/owner/menu" className="text-sm font-medium text-slate-600 hover:text-brand-600">
+                    Manage Menu
+                  </Link>
+                </>
               )}
               {isAdmin && (
                 <Link to="/admin" className="text-sm font-medium text-slate-600 hover:text-brand-600">
@@ -162,10 +170,18 @@ export default function Navbar() {
                 <Link to="/wallet" onClick={closeMenu} className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100">
                   Wallet
                 </Link>
+                <Link to="/support" onClick={closeMenu} className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100">
+                  Support
+                </Link>
                 {(isOwner || isAdmin) && (
-                  <Link to="/owner/menu" onClick={closeMenu} className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100">
-                    Manage Menu
-                  </Link>
+                  <>
+                    <Link to="/owner" onClick={closeMenu} className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100">
+                      Owner Portal
+                    </Link>
+                    <Link to="/owner/menu" onClick={closeMenu} className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100">
+                      Manage Menu
+                    </Link>
+                  </>
                 )}
                 {isAdmin && (
                   <Link to="/admin" onClick={closeMenu} className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100">
